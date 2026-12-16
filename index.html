@@ -58,14 +58,16 @@ nav a:hover{opacity:1}
 nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 
 /* hero */
-.hero{background:var(--wood);color:var(--sand);padding:56px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero{position:relative;overflow:hidden;background:var(--wood);color:var(--sand);min-height:min(88vh,780px);display:flex;align-items:center;padding:72px 0}
+.hero .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;filter:saturate(1.1) contrast(1.05)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,16,11,.94) 0%,rgba(26,16,11,.78) 40%,rgba(35,22,14,.35) 100%),linear-gradient(0deg,rgba(26,16,11,.7),transparent 45%);mix-blend-mode:normal}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero .inner{max-width:600px}
+@media(max-width:700px){.hero::after{background:linear-gradient(0deg,rgba(26,16,11,.95) 20%,rgba(26,16,11,.6) 100%)}.hero{min-height:auto;padding:56px 0 48px}}
 .hero h1{font-size:clamp(52px,9vw,96px)}
 .logo img{height:40px;width:auto;display:block}.brand img{width:min(100%,520px);height:auto;display:block}
 .hero p{font-size:18px;color:#d9c9ba;max-width:44ch;margin:20px 0 32px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero .hero-img{width:100%;height:auto;aspect-ratio:1078/746;object-fit:cover;border-radius:20px;display:block}
 .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;font-size:14px;color:#cdbcab}
 .facts b{display:block;color:var(--sand);font-size:15px}
 
@@ -90,6 +92,12 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .gallery figure{flex:0 0 min(78%,380px);scroll-snap-align:start;margin:0;aspect-ratio:4/5;border-radius:16px;display:flex;align-items:flex-end;padding:18px;font-weight:600}
 .gallery figure.ph{padding:0;overflow:hidden;background:#2f4437}.gallery figure.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery .more{flex:0 0 min(78%,380px);scroll-snap-align:start;aspect-ratio:4/5;border-radius:16px;border:2px dashed rgba(255,255,255,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-decoration:none;color:#fff;font-weight:600;font-size:18px;text-align:center;padding:24px}
+.gallery .more:hover{background:rgba(255,255,255,.08)}
+.gallery .more .arrow{width:88px;height:88px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-size:38px;transition:transform .2s}
+.gallery .more:hover .arrow{transform:translateX(6px)}
+.gallery .more small{font-weight:400;opacity:.8;font-size:14px}
+@media(prefers-reduced-motion:reduce){.gallery .more .arrow{transition:none}}
 .gal-ctl{display:flex;gap:10px;margin-top:18px}
 .gal-ctl button{width:48px;height:48px;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#fff;font-size:20px;cursor:pointer}
 
@@ -131,8 +139,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></header>
 
 <main>
-<section class="hero" id="inicio"><div class="wrap">
-  <div>
+<section class="hero" id="inicio">
+  <img class="hero-img" src="fotos/local.webp" alt="Salón de Rustic MX de noche, con techo de palma, luces y mesas con clientes" width="1078" height="746" fetchpriority="high">
+<div class="wrap">
+  <div class="inner">
     <h1 class="brand"><img src="logo-light.png" alt="Rustic MX Bar &amp; Grill" width="933" height="344"></h1>
     <p data-en="Mexican food, cocktails and live music at Plaza Ticomo, Carretera Sur km 9.6, Managua.">Comida mexicana, cócteles y música en vivo en Plaza Ticomo, Carretera Sur km 9.6, Managua.</p>
     <div class="cta">
@@ -145,7 +155,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div><b>WhatsApp</b><a href="https://wa.me/50587802303">+505 8780 2303</a></div>
     </div>
   </div>
-  <img class="hero-img" src="fotos/local.webp" alt="Salón de Rustic MX de noche, con techo de palma, luces y mesas con clientes" width="1078" height="746" fetchpriority="high">
 </div></section>
 
 <section id="menu"><div class="wrap">
@@ -376,7 +385,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   const gal = document.getElementById("gallery");
   gal.innerHTML = PHOTOS.map((p,i)=> typeof p==="string"
     ? `<figure style="background:${COLORS[i%COLORS.length]}">${esc(p)}</figure>`
-    : `<figure class="ph"><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async" width="800" height="1000"></figure>`).join("");
+    : `<figure class="ph"><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async" width="800" height="1000"></figure>`).join("")
+    + `<a class="more" href="https://www.instagram.com/rusticmx.nic" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">&#8594;</span><span data-en="More photos on Instagram">Más fotos en Instagram</span><small>@rusticmx.nic</small></a>`;
   const step = d => { const f = gal.querySelector("figure"); gal.scrollBy({left:d*(f.offsetWidth+16),behavior:"smooth"}); };
   document.getElementById("prev").addEventListener("click",()=>step(-1));
   document.getElementById("next").addEventListener("click",()=>step(1));
