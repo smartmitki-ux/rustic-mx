@@ -89,6 +89,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .gal-band .lead{color:#dfe8e2}
 .gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .gallery figure{flex:0 0 min(78%,380px);scroll-snap-align:start;margin:0;aspect-ratio:4/5;border-radius:16px;display:flex;align-items:flex-end;padding:18px;font-weight:600}
+.gallery figure.ph{padding:0;overflow:hidden;background:#2f4437}.gallery figure.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .gal-ctl{display:flex;gap:10px;margin-top:18px}
 .gal-ctl button{width:48px;height:48px;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#fff;font-size:20px;cursor:pointer}
 
@@ -182,7 +183,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <p class="lead" data-en="The atmosphere, the food and the moments at Rustic MX.">El ambiente, la comida y los momentos de Rustic MX.</p>
   <div class="gallery" id="gallery"></div>
   <div class="gal-ctl"><button id="prev" aria-label="Anterior">&#8592;</button><button id="next" aria-label="Siguiente">&#8594;</button></div>
-  <p class="note" style="color:#dfe8e2">Espacios para fotos reales del restaurante.</p>
+  <a class="btn" style="margin-top:24px" href="https://www.instagram.com/rusticmx.nic" target="_blank" rel="noopener" data-en="More photos on Instagram">Más fotos en Instagram</a>
 </div></section>
 
 <section id="resenas"><div class="wrap">
@@ -370,6 +371,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     "Pasta Alfredo":"Pasta of your choice in butter with pepper and bacon, with house bread."
   };
   let LANG = "es";
+  // Fotos: {src:"fotos/archivo.webp", alt:"descripción"}. Texto simple = espacio vacío.
   const PHOTOS = ["Fachada","Salón","Platillo estrella","Bebidas","Terraza","Equipo"];
   const COLORS = ["#5b3f2e","#7a3a1d","#2f4437","#9a5a2c","#4a3528","#6b2e1f"];
 
@@ -391,7 +393,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   show(0);
 
   const gal = document.getElementById("gallery");
-  gal.innerHTML = PHOTOS.map((p,i)=>`<figure style="background:${COLORS[i%COLORS.length]}">${esc(p)}</figure>`).join("");
+  gal.innerHTML = PHOTOS.map((p,i)=> typeof p==="string"
+    ? `<figure style="background:${COLORS[i%COLORS.length]}">${esc(p)}</figure>`
+    : `<figure class="ph"><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async" width="800" height="1000"></figure>`).join("");
   const step = d => { const f = gal.querySelector("figure"); gal.scrollBy({left:d*(f.offsetWidth+16),behavior:"smooth"}); };
   document.getElementById("prev").addEventListener("click",()=>step(-1));
   document.getElementById("next").addEventListener("click",()=>step(1));
