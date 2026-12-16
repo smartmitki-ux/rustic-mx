@@ -6,6 +6,25 @@
 <title>Rustic MX Bar &amp; Grill</title>
 <meta name="claude:search" content="Entwurf einer Restaurant-Website für Rustic MX Bar & Grill in Managua mit echter Speisekarte, Galerie, Bewertungen, Standortkarte und Reservierung per WhatsApp. Dunkles, warmes Design mit Holz- und Chilitönen. Platzhalter markieren fehlende echte Inhalte.">
 <meta name="description" content="Rustic MX Bar &amp; Grill: comida mexicana, cócteles y música en vivo en Plaza Ticomo, Carretera Sur km 9.6, Managua.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#231812">
+<link rel="canonical" href="https://smartmitki-ux.github.io/rustic-mx/">
+<meta property="og:type" content="restaurant">
+<meta property="og:site_name" content="Rustic MX Bar &amp; Grill">
+<meta property="og:title" content="Rustic MX Bar &amp; Grill · Managua">
+<meta property="og:description" content="Comida mexicana, cócteles y música en vivo. Plaza Ticomo, Carretera Sur km 9.6, Managua. Reservaciones por WhatsApp.">
+<meta property="og:url" content="https://smartmitki-ux.github.io/rustic-mx/">
+<meta property="og:image" content="https://smartmitki-ux.github.io/rustic-mx/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Rustic MX Bar & Grill","url":"https://smartmitki-ux.github.io/rustic-mx/","image":"https://smartmitki-ux.github.io/rustic-mx/og.png",
+"servesCuisine":"Mexicana","telephone":"+505 8780 2303","acceptsReservations":true,
+"address":{"@type":"PostalAddress","streetAddress":"Plaza Ticomo, Carretera Sur km 9.6","addressLocality":"Managua","addressCountry":"NI"},
+"hasMap":"https://maps.app.goo.gl/tAoT3Zs7d9nFKC7R6","sameAs":["https://www.instagram.com/rusticmx.nic"],
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"15:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday","Sunday"],"opens":"12:00","closes":"22:00"}]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Permanent+Marker&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -35,6 +54,7 @@ nav{display:flex;gap:22px;overflow-x:auto}
 nav a{text-decoration:none;font-size:15px;opacity:.85;white-space:nowrap}
 nav a:hover{opacity:1}
 @media(max-width:760px){nav a:not(.btn){display:none}}
+.lang{min-height:40px;min-width:44px;padding:0 12px;border-radius:999px;border:1.5px solid #6b5a4f;background:transparent;color:var(--sand);font:600 14px Inter,sans-serif;cursor:pointer}
 nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 
 /* hero */
@@ -104,8 +124,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <header><div class="wrap">
   <a class="logo" href="#inicio" aria-label="Rustic MX Bar &amp; Grill">Rustic <span>MX</span></a>
   <nav aria-label="Principal">
-    <a href="#menu">Menú</a><a href="#galeria">Galería</a><a href="#resenas">Reseñas</a><a href="#ubicacion">Ubicación</a>
-    <a class="btn" href="#reservar">Reservar</a>
+    <a href="#menu" data-en="Menu">Menú</a><a href="#galeria" data-en="Gallery">Galería</a><a href="#resenas" data-en="Reviews">Reseñas</a><a href="#ubicacion" data-en="Location">Ubicación</a>
+    <a class="btn" href="#reservar" data-en="Book">Reservar</a>
+    <button class="lang" id="lang" type="button" aria-label="English / Español">EN</button>
   </nav>
 </div></header>
 
@@ -113,14 +134,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="hero" id="inicio"><div class="wrap">
   <div>
     <h1 class="brand">Rustic <span>MX</span><small>Bar &amp; Grill</small></h1>
-    <p>Comida mexicana, cócteles y música en vivo en Plaza Ticomo, Carretera Sur km 9.6, Managua.</p>
+    <p data-en="Mexican food, cocktails and live music at Plaza Ticomo, Carretera Sur km 9.6, Managua.">Comida mexicana, cócteles y música en vivo en Plaza Ticomo, Carretera Sur km 9.6, Managua.</p>
     <div class="cta">
-      <a class="btn" href="#reservar">Reservar mesa</a>
-      <a class="btn ghost" href="#menu">Ver menú</a>
+      <a class="btn" href="#reservar" data-en="Book a table">Reservar mesa</a>
+      <a class="btn ghost" href="#menu" data-en="See the menu">Ver menú</a>
     </div>
     <div class="facts">
-      <div><b>Lun – Jue</b>15:00 – 22:00</div>
-      <div><b>Vie – Dom</b>12:00 – 22:00</div>
+      <div data-en="<b>Mon – Thu</b>15:00 – 22:00"><b>Lun – Jue</b>15:00 – 22:00</div>
+      <div data-en="<b>Fri – Sun</b>12:00 – 22:00"><b>Vie – Dom</b>12:00 – 22:00</div>
       <div><b>WhatsApp</b><a href="https://wa.me/50587802303">+505 8780 2303</a></div>
     </div>
   </div>
@@ -150,29 +171,29 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></section>
 
 <section id="menu"><div class="wrap">
-  <h2>Menú</h2>
-  <p class="lead">Tacos, ceviches, carnes y cócteles. Precios en dólares (US$).</p>
+  <h2 data-en="Menu">Menú</h2>
+  <p class="lead" data-en="Tacos, ceviches, grilled meats and cocktails. Prices in US dollars (US$).">Tacos, ceviches, carnes y cócteles. Precios en dólares (US$).</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="menu" id="dishes"></div>
-  <p class="note">Precios sujetos a cambio.</p>
+  <p class="note" data-en="Prices subject to change.">Precios sujetos a cambio.</p>
 </div></section>
 
 <section class="gal-band" id="galeria"><div class="wrap">
-  <h2>Galería</h2>
-  <p class="lead">El ambiente, la comida y los momentos de Rustic MX.</p>
+  <h2 data-en="Gallery">Galería</h2>
+  <p class="lead" data-en="The atmosphere, the food and the moments at Rustic MX.">El ambiente, la comida y los momentos de Rustic MX.</p>
   <div class="gallery" id="gallery"></div>
   <div class="gal-ctl"><button id="prev" aria-label="Anterior">&#8592;</button><button id="next" aria-label="Siguiente">&#8594;</button></div>
   <p class="note" style="color:#dfe8e2">Espacios para fotos reales del restaurante.</p>
 </div></section>
 
 <section id="resenas"><div class="wrap">
-  <h2>Reseñas</h2>
-  <p class="lead">Lo que dicen nuestros clientes.</p>
+  <h2 data-en="Reviews">Reseñas</h2>
+  <p class="lead" data-en="What our guests say.">Lo que dicen nuestros clientes.</p>
   <div class="reviews">
     <div class="score">
       <div class="big">–</div>
       <p style="margin:8px 0 20px;color:var(--muted)">Calificación en Google por confirmar</p>
-      <a class="btn" href="https://maps.app.goo.gl/tAoT3Zs7d9nFKC7R6" target="_blank" rel="noopener">Ver reseñas en Google</a>
+      <a class="btn" href="https://maps.app.goo.gl/tAoT3Zs7d9nFKC7R6" target="_blank" rel="noopener" data-en="See reviews on Google">Ver reseñas en Google</a>
     </div>
     <div class="slots">
       <div class="slot">Aquí va una reseña real de un cliente (texto, nombre, estrellas).</div>
@@ -184,25 +205,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <section class="res" id="reservar"><div class="wrap">
   <div>
-    <h2>Reservar mesa</h2>
-    <p class="lead">Envíanos tu reservación por WhatsApp y te confirmamos lo antes posible.</p>
+    <h2 data-en="Book a table">Reservar mesa</h2>
+    <p class="lead" data-en="Send us your booking via WhatsApp and we will confirm as soon as possible.">Envíanos tu reservación por WhatsApp y te confirmamos lo antes posible.</p>
     <form id="form">
-      <label class="full">Nombre<input id="f-name" required autocomplete="name"></label>
-      <label>Fecha<input id="f-date" type="date" required></label>
-      <label>Hora<input id="f-time" type="time" required></label>
-      <label>Personas<select id="f-pax"></select></label>
-      <label>Teléfono<input id="f-tel" type="tel" autocomplete="tel"></label>
-      <div class="full"><button class="btn" type="submit">Enviar por WhatsApp</button></div>
+      <label class="full"><span data-en="Name">Nombre</span><input id="f-name" required autocomplete="name"></label>
+      <label><span data-en="Date">Fecha</span><input id="f-date" type="date" required></label>
+      <label><span data-en="Time">Hora</span><input id="f-time" type="time" required></label>
+      <label><span data-en="Guests">Personas</span><select id="f-pax"></select></label>
+      <label><span data-en="Phone">Teléfono</span><input id="f-tel" type="tel" autocomplete="tel"></label>
+      <div class="full"><button class="btn" type="submit" data-en="Send via WhatsApp">Enviar por WhatsApp</button></div>
     </form>
-    <p class="note" id="f-msg" style="color:#cdbcab">También puedes escribirnos directamente al +505 8780 2303.</p>
+    <p class="note" id="f-msg" style="color:#cdbcab" data-en="You can also message us directly at +505 8780 2303.">También puedes escribirnos directamente al +505 8780 2303.</p>
   </div>
   <div id="ubicacion">
     <div class="map">
       <iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=4M2G%2B4G+Managua,+Nicaragua&output=embed"></iframe>
     </div>
     <div class="info">
-      <div><b>Dirección</b><a href="https://maps.app.goo.gl/tAoT3Zs7d9nFKC7R6" target="_blank" rel="noopener">Plaza Ticomo, Carretera Sur km 9.6<br>Managua, Nicaragua</a></div>
-      <div><b>Horario</b>Lun – Jue 15:00 – 22:00<br>Vie – Dom 12:00 – 22:00</div>
+      <div><b data-en="Address">Dirección</b><a href="https://maps.app.goo.gl/tAoT3Zs7d9nFKC7R6" target="_blank" rel="noopener">Plaza Ticomo, Carretera Sur km 9.6<br>Managua, Nicaragua</a></div>
+      <div><b data-en="Opening hours">Horario</b><span data-en="Mon – Thu 15:00 – 22:00">Lun – Jue 15:00 – 22:00</span><br><span data-en="Fri – Sun 12:00 – 22:00">Vie – Dom 12:00 – 22:00</span></div>
       <div><b>WhatsApp</b><a href="https://wa.me/50587802303">+505 8780 2303</a></div>
     </div>
   </div>
@@ -258,6 +279,32 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     },
     "Extras":[["Empaque","","","1.00"],["Frijoles molidos","","","1.50"],["Papas","","","3.00"],["Pico de gallo","","","1.50"],["Queso","","","1.00"],["Salsa","","","1.00"],["Tostones","","","2.00"],["Totopos","","","1.50"],["Arroz","","","1.00"]]
   };
+  // Traducción al inglés del menú: nombre → [subtítulo, descripción]
+  const CAT_EN = {"Platos de la casa":"House specials","Para picar":"Starters","Carnes":"Meats","Bebidas":"Drinks","Extras":"Sides",
+    "Gaseosas y refrescos":"Soft drinks","Cervezas":"Beers","Cócteles":"Cocktails","Tequila y mezcal":"Tequila & mezcal","Ron":"Rum","Whisky":"Whisky","Vodka":"Vodka","Vinos":"Wine"};
+  const MENU_EN = {
+    "La Chilindrina":["Tacos","Corn tortillas with your choice of meat and house salsas: al pastor, pork crackling, chicken or cochinita pibil."],
+    "Chanfle":["Quesadillas","Flour tortilla filled with mozzarella and grilled chicken or meat of your choice, with pico de gallo and refried beans."],
+    "Tómalo por el lado amable":["Tortilla soup","Fried corn tortilla strips in a roasted tomato, garlic and onion broth with guajillo chile, chicken and chipotle, topped with avocado and mozzarella."],
+    "Hamburguesa Jalapeña":["Rustic burgers","100% beef, bacon, mozzarella and jalapeño sauce, served with fries."],
+    "Hamburguesa Caramelizada":["Rustic burgers","Beef, bacon, mozzarella, caramelized onion and a touch of balsamic vinegar."],
+    "Cajón":["Taco platter","Cochinita pibil, chicken, pork crackling and al pastor tacos, stuffed chiles and green and red house salsas."],
+    "Síganme los buenos":["Rustic ceviche","White fish in chile sauce or traditional style, your choice."],
+    "La Chimoltrufia":["Mixed ceviche","Fresh octopus, fish and shrimp with red onion, tomato and lime. 8 oz."],
+    "Recarga pilas":["Seafood soup","Fish, lobster, shrimp and crab."],
+    "Acúsalo con tu mamá":["Seafood burrito","Flour tortilla filled with seafood, pork or beef seasoned with chile powder, melted mozzarella, pico de gallo and green salsa."],
+    "Fue sin querer queriendo":["Rustic chorizo fundido","House chorizo flambéed with rum and melted in mozzarella, served with tortilla chips."],
+    "Hijolete":["Tex-Mex chili nachos","Nachos with cheese and meat chili of your choice. Pork or chicken US$ 10, beef US$ 12."],
+    "Yo no fui, fue Tete":["Chicken fingers","With fries, coleslaw and pink sauce."],
+    "Ta.. ta.. ta...":["Chicken wings","12 grilled wings with fries, carrot, celery and mango, buffalo or BBQ sauce."],
+    "Los compadres":["Stuffed chiles","12 chiles stuffed with mozzarella and local chorizo, baked au gratin."],
+    "Jirafales":["Rustic chilaquiles","Tortilla chips in red salsa with shredded chicken, refried beans and pico de gallo."],
+    "¡Chanfle!":["Pork ribs","Juicy ribs with mango, buffalo or barbecue sauce, fries and coleslaw."],
+    "Pero no te enojes":["Alambre tacos","Corn tortillas with beef, bell pepper, tomato, onion and mozzarella."],
+    "Está cañón":["Birria tacos","Four beef birria tacos with mozzarella, red and green salsas and birria broth."],
+    "Tenía que ser el Chavo":["Grilled arrachera","Skirt steak tacos with grilled onion and bell pepper."]
+  };
+  let LANG = "es";
   const PHOTOS = ["Fachada","Salón","Platillo estrella","Bebidas","Terraza","Equipo"];
   const COLORS = ["#5b3f2e","#7a3a1d","#2f4437","#9a5a2c","#4a3528","#6b2e1f"];
 
@@ -265,14 +312,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   const cats = Object.keys(MENU);
   const tabs = document.getElementById("tabs"), dishes = document.getElementById("dishes");
   function show(i){
+    cur = i;
     tabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",i===j));
     const m = MENU[cats[i]];
     dishes.innerHTML = Array.isArray(m)
-      ? m.map(([n,sub,d,p])=>`<div class="dish"><h3>${esc(n)}</h3><span class="p">$${esc(p)}</span>${sub?`<span class="sub">${esc(sub)}</span>`:""}${d?`<p>${esc(d)}</p>`:""}</div>`).join("")
-      : Object.entries(m).map(([g,rows])=>`<div class="drinks"><h3>${esc(g)}</h3>${rows.map(([n,p])=>`<div class="row"><span>${esc(n)}</span><span class="p">$${esc(p)}</span></div>`).join("")}</div>`).join("");
+      ? m.map(([n,sub,d,p])=>{ if(LANG==="en"&&MENU_EN[n]){[sub,d]=MENU_EN[n];} return `<div class="dish"><h3>${esc(n)}</h3><span class="p">$${esc(p)}</span>${sub?`<span class="sub">${esc(sub)}</span>`:""}${d?`<p>${esc(d)}</p>`:""}</div>`;}).join("")
+      : Object.entries(m).map(([g,rows])=>`<div class="drinks"><h3>${esc(tr(g))}</h3>${rows.map(([n,p])=>`<div class="row"><span>${esc(n)}</span><span class="p">$${esc(p)}</span></div>`).join("")}</div>`).join("");
   }
-  tabs.innerHTML = cats.map((c,i)=>`<button role="tab" id="tab-${i}">${esc(c)}</button>`).join("");
-  tabs.querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>show(i)));
+  let cur = 0;
+  const tr = c => LANG==="en" ? (CAT_EN[c]||c) : c;
+  function renderTabs(){ tabs.innerHTML = cats.map((c,i)=>`<button role="tab" id="tab-${i}">${esc(tr(c))}</button>`).join(""); tabs.querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>show(i))); }
+  renderTabs();
   show(0);
 
   const gal = document.getElementById("gallery");
@@ -297,9 +347,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     if(!WHATSAPP){ msg.textContent = "Vista previa: falta el número de WhatsApp del restaurante. Mensaje que se enviaría: " + txt.replace(/\n/g," · "); return; }
     const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`;
     const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.click();
-    msg.textContent = "Se abrió WhatsApp con tu reservación. Si no se abrió, escríbenos directamente.";
+    msg.textContent = LANG==="en" ? "WhatsApp opened with your booking. If it did not open, message us directly." : "Se abrió WhatsApp con tu reservación. Si no se abrió, escríbenos directamente.";
   });
 
+
+  const langBtn = document.getElementById("lang");
+  function setLang(l){
+    LANG = l; document.documentElement.lang = l;
+    document.querySelectorAll("[data-en]").forEach(el=>{
+      if(el.dataset.es===undefined) el.dataset.es = el.innerHTML;
+      el.innerHTML = l==="en" ? el.dataset.en : el.dataset.es;
+    });
+    langBtn.textContent = l==="en" ? "ES" : "EN";
+    renderTabs(); show(cur);
+    try{ localStorage.setItem("lang",l); }catch(e){}
+  }
+  langBtn.addEventListener("click",()=>setLang(LANG==="en"?"es":"en"));
+  let saved = null; try{ saved = localStorage.getItem("lang"); }catch(e){}
+  if(saved==="en" || (!saved && !(navigator.language||"es").toLowerCase().startsWith("es"))) setLang("en");
   document.getElementById("y").textContent = new Date().getFullYear();
 }
 </script>
