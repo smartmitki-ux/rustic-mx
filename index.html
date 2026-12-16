@@ -26,7 +26,7 @@
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"15:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday","Sunday"],"opens":"12:00","closes":"22:00"}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Permanent+Marker&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--wood:#231812;--wood2:#2f221b;--agave:#3f5b4a;--chili:#d2462b;--sand:#f3ebe2;--bg:light-dark(#faf6f1,#1a120d);--ink:light-dark(#231812,#f3ebe2);--muted:light-dark(#6b5a4f,#bfae9f);--card:light-dark(#fff,#261a14);--line:light-dark(#e6dbcf,#3a2b22)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -62,8 +62,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .hero h1{font-size:clamp(52px,9vw,96px)}
-.brand{font-family:"Permanent Marker","DM Serif Display",serif}.brand span{color:#5fa86e;font-size:.55em;vertical-align:.6em;margin-left:.1em}.brand small{display:block;font:700 clamp(18px,2.4vw,26px)/1.2 Inter,sans-serif;color:var(--chili);letter-spacing:.04em;margin-top:6px}
-.logo{font-family:"Permanent Marker",serif}.logo span{color:#5fa86e!important}
+.logo img{height:40px;width:auto;display:block}.brand img{width:min(100%,520px);height:auto;display:block}
 .hero p{font-size:18px;color:#d9c9ba;max-width:44ch;margin:20px 0 32px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero svg{width:100%;height:auto;border-radius:20px;display:block}
@@ -122,7 +121,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <body>
 
 <header><div class="wrap">
-  <a class="logo" href="#inicio" aria-label="Rustic MX Bar &amp; Grill">Rustic <span>MX</span></a>
+  <a class="logo" href="#inicio"><img src="logo-light.png" alt="Rustic MX Bar &amp; Grill" width="109" height="40"></a>
   <nav aria-label="Principal">
     <a href="#menu" data-en="Menu">Menú</a><a href="#galeria" data-en="Gallery">Galería</a><a href="#resenas" data-en="Reviews">Reseñas</a><a href="#ubicacion" data-en="Location">Ubicación</a>
     <a class="btn" href="#reservar" data-en="Book">Reservar</a>
@@ -133,7 +132,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <main>
 <section class="hero" id="inicio"><div class="wrap">
   <div>
-    <h1 class="brand">Rustic <span>MX</span><small>Bar &amp; Grill</small></h1>
+    <h1 class="brand"><img src="logo-light.png" alt="Rustic MX Bar &amp; Grill" width="933" height="344"></h1>
     <p data-en="Mexican food, cocktails and live music at Plaza Ticomo, Carretera Sur km 9.6, Managua.">Comida mexicana, cócteles y música en vivo en Plaza Ticomo, Carretera Sur km 9.6, Managua.</p>
     <div class="cta">
       <a class="btn" href="#reservar" data-en="Book a table">Reservar mesa</a>
