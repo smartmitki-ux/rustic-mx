@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rustic MX</title>
-<meta name="claude:search" content="Entwurf einer Restaurant-Website für Rustic MX in Managua mit Speisekarte, Galerie, Bewertungen, Standortkarte und Reservierung per WhatsApp. Dunkles, warmes Design mit Holz- und Chilitönen. Platzhalter markieren fehlende echte Inhalte.">
-<meta name="description" content="Rustic MX – restaurante en Managua. Menú, ubicación, fotos y reservaciones.">
+<title>Rustic MX Bar &amp; Grill</title>
+<meta name="claude:search" content="Entwurf einer Restaurant-Website für Rustic MX Bar & Grill in Managua mit echter Speisekarte, Galerie, Bewertungen, Standortkarte und Reservierung per WhatsApp. Dunkles, warmes Design mit Holz- und Chilitönen. Platzhalter markieren fehlende echte Inhalte.">
+<meta name="description" content="Rustic MX Bar &amp; Grill: comida mexicana, cócteles y música en vivo en Plaza Ticomo, Carretera Sur km 9.6, Managua.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Permanent+Marker&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--wood:#231812;--wood2:#2f221b;--agave:#3f5b4a;--chili:#d2462b;--sand:#f3ebe2;--bg:light-dark(#faf6f1,#1a120d);--ink:light-dark(#231812,#f3ebe2);--muted:light-dark(#6b5a4f,#bfae9f);--card:light-dark(#fff,#261a14);--line:light-dark(#e6dbcf,#3a2b22)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -41,7 +41,9 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .hero{background:var(--wood);color:var(--sand);padding:56px 0 72px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.hero h1{font-size:clamp(44px,7vw,80px)}
+.hero h1{font-size:clamp(52px,9vw,96px)}
+.brand{font-family:"Permanent Marker","DM Serif Display",serif}.brand span{color:#5fa86e;font-size:.55em;vertical-align:.6em;margin-left:.1em}.brand small{display:block;font:700 clamp(18px,2.4vw,26px)/1.2 Inter,sans-serif;color:var(--chili);letter-spacing:.04em;margin-top:6px}
+.logo{font-family:"Permanent Marker",serif}.logo span{color:#5fa86e!important}
 .hero p{font-size:18px;color:#d9c9ba;max-width:44ch;margin:20px 0 32px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero svg{width:100%;height:auto;border-radius:20px;display:block}
@@ -58,6 +60,10 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .dish h3{font-size:22px}
 .dish .p{font-weight:600;color:var(--chili)}
 .dish p{grid-column:1/-1;margin:0;color:var(--muted);font-size:15px}
+.dish .sub{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--agave);margin-top:-2px}
+:root[data-theme=dark] .dish .sub{color:#8fb39b}@media(prefers-color-scheme:dark){.dish .sub{color:#8fb39b}}
+.drinks{padding:18px 0 10px;border-bottom:1px solid var(--line)}.drinks h3{font-size:22px;margin-bottom:8px}
+.drinks .row{display:flex;justify-content:space-between;gap:16px;padding:4px 0;font-size:15px;border-bottom:1px dotted var(--line)}.drinks .row:last-child{border:0}.drinks .p{font-weight:600;color:var(--chili)}
 
 /* gallery */
 .gal-band{background:var(--agave);color:#fff}
@@ -96,7 +102,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <body>
 
 <header><div class="wrap">
-  <a class="logo" href="#inicio">Rustic <span>MX</span></a>
+  <a class="logo" href="#inicio" aria-label="Rustic MX Bar &amp; Grill">Rustic <span>MX</span></a>
   <nav aria-label="Principal">
     <a href="#menu">Menú</a><a href="#galeria">Galería</a><a href="#resenas">Reseñas</a><a href="#ubicacion">Ubicación</a>
     <a class="btn" href="#reservar">Reservar</a>
@@ -106,8 +112,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <main>
 <section class="hero" id="inicio"><div class="wrap">
   <div>
-    <h1>Rustic MX</h1>
-    <p>Cocina mexicana con sabor auténtico en un ambiente cálido y rústico, en Carretera Sur, Managua.</p>
+    <h1 class="brand">Rustic <span>MX</span><small>Bar &amp; Grill</small></h1>
+    <p>Comida mexicana, cócteles y música en vivo en Plaza Ticomo, Carretera Sur km 9.6, Managua.</p>
     <div class="cta">
       <a class="btn" href="#reservar">Reservar mesa</a>
       <a class="btn ghost" href="#menu">Ver menú</a>
@@ -145,10 +151,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <section id="menu"><div class="wrap">
   <h2>Menú</h2>
-  <p class="lead">Una selección de nuestros platillos. Precios en córdobas (C$).</p>
+  <p class="lead">Tacos, ceviches, carnes y cócteles. Precios en dólares (US$).</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="menu" id="dishes"></div>
-  <p class="note">Platillos y precios de ejemplo. Se reemplazan por el menú real.</p>
+  <p class="note">Precios sujetos a cambio.</p>
 </div></section>
 
 <section class="gal-band" id="galeria"><div class="wrap">
@@ -195,7 +201,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=4M2G%2B4G+Managua,+Nicaragua&output=embed"></iframe>
     </div>
     <div class="info">
-      <div><b>Dirección</b><a href="https://maps.app.goo.gl/tAoT3Zs7d9nFKC7R6" target="_blank" rel="noopener">Carretera Sur km 9.6<br>Managua, Nicaragua</a></div>
+      <div><b>Dirección</b><a href="https://maps.app.goo.gl/tAoT3Zs7d9nFKC7R6" target="_blank" rel="noopener">Plaza Ticomo, Carretera Sur km 9.6<br>Managua, Nicaragua</a></div>
       <div><b>Horario</b>Lun – Jue 15:00 – 22:00<br>Vie – Dom 12:00 – 22:00</div>
       <div><b>WhatsApp</b><a href="https://wa.me/50587802303">+505 8780 2303</a></div>
     </div>
@@ -212,11 +218,45 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 {
   // ---- Datos editables ----
   const WHATSAPP = "50587802303"; // ej. "50588888888" (código de país 505 + número, sin espacios)
+  // Menú: [nombre, subtítulo, descripción, precio]. Bebidas: [nombre, precio].
   const MENU = {
-    "Entradas":[["Guacamole de la casa","Aguacate, chile, cilantro, totopos.",180],["Queso fundido","Con chorizo y tortillas de maíz.",220],["Ceviche","Pescado fresco, limón, cebolla morada.",260]],
-    "Platos fuertes":[["Tacos al pastor","Tres tacos, piña, cebolla y cilantro.",280],["Enchiladas verdes","Pollo, salsa verde, crema y queso.",310],["Churrasco","Corte a la parrilla con chimichurri.",520]],
-    "Postres":[["Tres leches","Receta tradicional.",150],["Churros","Con chocolate caliente.",140]],
-    "Bebidas":[["Agua fresca","Sabor del día.",70],["Limonada","Natural o con hierbabuena.",80],["Café","De altura nicaragüense.",60]]
+    "Platos de la casa":[
+      ["La Chilindrina","Tacos","Tortilla de maíz con carne de su elección y las salsas de la casa: al pastor, chicharrón, pollo o cochinita pibil.","8.00 (plato mixto)"],
+      ["Chanfle","Quesadillas","Tortilla de trigo rellena con queso mozzarella, pollo a la plancha o carne de tu elección, con pico de gallo y frijoles refritos.","9.00"],
+      ["Tómalo por el lado amable","Sopa de tortilla","Tiras de tortilla de maíz frita en caldo de tomates asados con ajo, cebolla y chile guajillo, pollo y chile chipotle, con aguacate y queso mozzarella.","10.00"],
+      ["Hamburguesa Jalapeña","Hamburguesas Rustic","100% carne de res, bacon, queso mozzarella y salsa jalapeña, con papas fritas.","10.00"],
+      ["Hamburguesa Caramelizada","Hamburguesas Rustic","Carne, bacon, queso mozzarella, cebolla caramelizada y un toque de vinagre balsámico.","10.00"],
+      ["Cajón","Surtido de tacos","Tacos de cochinita pibil, pollo, chicharrón y pastor, chiles rellenos y salsas de la casa verde y roja.","15.00"],
+      ["Síganme los buenos","Ceviche Rustic","Pescado blanco en salsa de chile o tradicional, a elección del cliente.","12.00"],
+      ["La Chimoltrufia","Ceviche mixto","Pulpo, pescado y camarón frescos con cebolla morada, tomate y limón. 8 oz.","14.00"],
+      ["Recarga pilas","Sopa de mariscos","Pescado, langosta, camarón y jaiba con el mejor sabor del mar.","16.00"],
+      ["Acúsalo con tu mamá","Burrito de mariscos","Tortilla de trigo rellena de mariscos, cerdo o res con polvo de chile, queso mozzarella derretido, pico de gallo y salsa verde.","11.00"]
+    ],
+    "Para picar":[
+      ["Fue sin querer queriendo","Chorizo fundido Rustic","Chorizos de la casa flameados con ron y fundidos en queso mozzarella, con totopos.","8.00"],
+      ["Hijolete","Nachos chilis Tex-Mex","Nachos con queso y chili de carne de su elección. Cerdo o pollo US$ 10, res US$ 12.","10.00 / 12.00"],
+      ["Yo no fui, fue Tete","Dedos de pollo","Con papas fritas, ensalada coleslaw y salsa rosada.","8.50"],
+      ["Ta.. ta.. ta...","Alitas de pollo","12 alitas al grill con papas fritas, zanahoria, apio y salsa de mango, búfalo o BBQ.","12.00"],
+      ["Los compadres","Chiles rellenos","12 chiles rellenos de queso mozzarella y chorizo criollo, gratinados al horno.","8.00"]
+    ],
+    "Carnes":[
+      ["Jirafales","Chilaquiles Rustic","Totopos bañados en salsa roja, pollo deshebrado, frijoles molidos y pico de gallo.","10.00"],
+      ["¡Chanfle!","Costillas de cerdo","Costillas jugosas con salsa de mango, búfalo o barbacoa, papas fritas y ensalada coleslaw.","16.00"],
+      ["Pero no te enojes","Tacos de alambre","Tortilla de maíz con carne de res, chiltoma, tomate, cebolla y queso mozzarella.","10.00"],
+      ["Está cañón","Tacos de birria","Cuatro tacos de birria de res con queso mozzarella, salsas roja y verde y caldo de birria.","12.00"],
+      ["Tenía que ser el Chavo","Plancha de arrachera","Tacos de arrachera con cebolla y chiltoma a la plancha.","9.00"]
+    ],
+    "Bebidas":{
+      "Gaseosas y refrescos":[["Ensa toronja","1.00"],["Agua Alpina","1.00"],["Canada Dry Ginger","1.00"],["Fanta naranja","1.00"],["Fanta roja","1.00"],["Fresca toronja","1.00"],["Sprite lima","1.00"],["Coca Cola","1.00"],["Coca Cola cero","1.00"],["Club soda lata","1.00"],["Jugo de naranja","1.50"],["Limonada","1.50"],["Té de limón","1.50"],["Refresco de temporada","1.50"]],
+      "Cervezas":[["Toña","1.40"],["Victoria Clásica","1.40"],["Victoria Frost","1.40"],["Heineken","2.50"],["Corona","3.50"],["Smirnoff","2.50"],["Smirnoff Apple","2.50"],["Sol","2.25"],["Miller Lite","1.70"]],
+      "Cócteles":[["Margarita de la casa","5.00"],["Cantarito","6.00"],["Chelada","0.90"],["Cuba libre","2.30"],["Cucaracha","2.39"],["Daiquiri","3.00"],["Daiquiri cerveza","3.50"],["Margarita (sabores)","6.00"],["Margarita con Jimador","6.00"],["Michelada","1.20"],["Mojito","3.50"],["Paloma","4.00"],["Sangría blanca","4.50"],["Sangría roja","5.00"],["Tequila sunrise","3.50"],["Gin tonic","4.50"],["Piña colada","4.50"]],
+      "Tequila y mezcal":[["Shot de mezcal","5.00"],["Shot José Cuervo","4.00"],["Shot Jimador reposado","4.00"],["Media Jimador reposado","30.00"],["Cuarto Jimador reposado","15.00"]],
+      "Ron":[["Trago Ultra Lite","1.00"],["Trago Extra Lite","1.50"],["Trago Gran Reserva 7 años","1.80"],["Trago Cristalino 7 años","2.00"],["Trago Flor de Caña 12 años","3.50"],["1/4 Ultra Lite","3.50"],["1/4 Extra Lite","4.00"],["Trago Flor de Caña 18 años","5.00"],["1/4 Gran Reserva 7 años","6.70"],["Ultra Lite 375 ml","8.00"],["Extra Lite 375 ml","9.00"],["1/2 Gran Reserva 7 años","13.35"],["1/2 Flor de Caña 12 años","29.00"],["1/2 Flor de Caña 18 años","35.00"],["Shot Flor de Caña Spresso","1.80"]],
+      "Whisky":[["Trago Johnnie Walker Red","3.00"],["Trago Johnnie Walker Black","6.00"],["Media Johnnie Walker Red","24.00"],["Media Johnnie Walker Black","52.00"],["Cuarto Johnnie Walker Red","12.50"],["Cuarto Johnnie Walker Black","26.00"]],
+      "Vodka":[["Trago Stolichnaya","3.50"],["Cuarto Stolichnaya","15.00"],["Media Stolichnaya","30.00"]],
+      "Vinos":[["Vino de la casa","25.00"],["Casillero del Diablo","35.00"]]
+    },
+    "Extras":[["Empaque","","","1.00"],["Frijoles molidos","","","1.50"],["Papas","","","3.00"],["Pico de gallo","","","1.50"],["Queso","","","1.00"],["Salsa","","","1.00"],["Tostones","","","2.00"],["Totopos","","","1.50"],["Arroz","","","1.00"]]
   };
   const PHOTOS = ["Fachada","Salón","Platillo estrella","Bebidas","Terraza","Equipo"];
   const COLORS = ["#5b3f2e","#7a3a1d","#2f4437","#9a5a2c","#4a3528","#6b2e1f"];
@@ -226,7 +266,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   const tabs = document.getElementById("tabs"), dishes = document.getElementById("dishes");
   function show(i){
     tabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",i===j));
-    dishes.innerHTML = MENU[cats[i]].map(([n,d,p])=>`<div class="dish"><h3>${esc(n)}</h3><span class="p">C$ ${p}</span><p>${esc(d)}</p></div>`).join("");
+    const m = MENU[cats[i]];
+    dishes.innerHTML = Array.isArray(m)
+      ? m.map(([n,sub,d,p])=>`<div class="dish"><h3>${esc(n)}</h3><span class="p">$${esc(p)}</span>${sub?`<span class="sub">${esc(sub)}</span>`:""}${d?`<p>${esc(d)}</p>`:""}</div>`).join("")
+      : Object.entries(m).map(([g,rows])=>`<div class="drinks"><h3>${esc(g)}</h3>${rows.map(([n,p])=>`<div class="row"><span>${esc(n)}</span><span class="p">$${esc(p)}</span></div>`).join("")}</div>`).join("");
   }
   tabs.innerHTML = cats.map((c,i)=>`<button role="tab" id="tab-${i}">${esc(c)}</button>`).join("");
   tabs.querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>show(i)));
