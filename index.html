@@ -25,8 +25,8 @@
 "hasMap":"https://maps.app.goo.gl/tAoT3Zs7d9nFKC7R6","sameAs":["https://www.instagram.com/rusticmx.nic"],
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"15:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday","Sunday"],"opens":"12:00","closes":"22:00"}]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"DM Serif Display";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-serif-display.woff2) format("woff2")}@font-face{font-family:"Inter";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter.woff2) format("woff2")}</style>
 <style>
 :root{color-scheme:light dark;--wood:#231812;--wood2:#2f221b;--agave:#3f5b4a;--chili:#d2462b;--sand:#f3ebe2;--bg:light-dark(#faf6f1,#1a120d);--ink:light-dark(#231812,#f3ebe2);--muted:light-dark(#6b5a4f,#bfae9f);--card:light-dark(#fff,#261a14);--line:light-dark(#e6dbcf,#3a2b22)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -220,7 +220,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <footer><div class="wrap">
   <span>&copy; <span id="y"></span> Rustic MX · Carretera Sur km 9.6, Managua</span>
-  <a href="https://www.instagram.com/rusticmx.nic" target="_blank" rel="noopener">Instagram @rusticmx.nic</a>
+  <span><a href="https://www.instagram.com/rusticmx.nic" target="_blank" rel="noopener">Instagram @rusticmx.nic</a> · <a href="privacidad.html" data-en="Privacy notice" data-de="Datenschutz">Aviso de privacidad</a></span>
 </div></footer>
 
 <script>
