@@ -105,7 +105,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .reviews{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:start}
 @media(max-width:800px){.reviews{grid-template-columns:minmax(0,1fr)}}
 .score{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
-.score .big{font-size:56px;line-height:1;color:#e0a526}
+.score .big{font-size:56px;line-height:1;color:#e0a526;display:flex;align-items:baseline;gap:10px}.score .big b{font-family:"DM Serif Display",serif;font-weight:400;color:var(--ink)}.score .big small{font-size:24px;color:var(--muted)}
 .slots{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.slots::-webkit-scrollbar{display:none}.slots.snap{scroll-snap-type:x mandatory}.slots .rev{flex:0 0 min(80%,300px);scroll-snap-align:start;scroll-snap-stop:always}
 .rev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;margin:0}.rev .st{color:#e0a526;letter-spacing:2px;font-size:18px}.rev blockquote{margin:0;font-size:16px}.rev figcaption{margin-top:auto;font-size:14px;color:var(--muted)}.rev figcaption b{color:var(--ink)}
 
@@ -179,7 +179,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <p class="lead" data-en="What our guests say.">Lo que dicen nuestros clientes.</p>
   <div class="reviews">
     <div class="score">
-      <div class="big" aria-hidden="true">&#9733;</div>
+      <div class="big"><span aria-hidden="true">&#9733;</span> <b data-en="4.3">4,3</b><small>/5</small></div>
       <p style="margin:8px 0 20px;color:var(--muted)" data-en="Real reviews from our guests on Google Maps.">Reseñas reales de nuestros clientes en Google Maps.</p>
       <a class="btn" href="https://maps.app.goo.gl/tAoT3Zs7d9nFKC7R6" target="_blank" rel="noopener" data-en="See all reviews on Google">Ver todas en Google</a>
     </div>
