@@ -72,7 +72,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .facts b{display:block;color:var(--sand);font-size:15px}
 
 /* menu */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px 28px;padding:4px 20px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 40px),transparent)}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none;white-space:nowrap}
 .tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--agave);border-color:var(--agave);color:#fff}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px}
@@ -371,6 +371,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   function show(i){
     cur = i;
     tabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",i===j));
+    const sel = tabs.children[i]; if(sel) tabs.scrollTo({left: sel.offsetLeft - (tabs.clientWidth - sel.offsetWidth)/2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
     const m = MENU[cats[i]];
     dishes.innerHTML = Array.isArray(m)
       ? m.map(([n,sub,d,p])=>{ if(LANG==="en"){ sub = sub && (CAT_EN[sub]||sub); if(MENU_EN[n]) d = MENU_EN[n]; } return `<div class="dish"><h3>${esc(n)}</h3><span class="p">C$ ${esc(p)}</span>${sub?`<span class="sub">${esc(sub)}</span>`:""}${d?`<p>${esc(d)}</p>`:""}</div>`;}).join("")
