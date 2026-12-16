@@ -106,7 +106,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 @media(max-width:800px){.reviews{grid-template-columns:minmax(0,1fr)}}
 .score{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
 .score .big{font-size:56px;line-height:1;color:#e0a526}
-.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.slots{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.slots::-webkit-scrollbar{display:none}.slots.snap{scroll-snap-type:x mandatory}.slots .rev{flex:0 0 min(80%,300px);scroll-snap-align:start;scroll-snap-stop:always}
 .rev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;margin:0}.rev .st{color:#e0a526;letter-spacing:2px;font-size:18px}.rev blockquote{margin:0;font-size:16px}.rev figcaption{margin-top:auto;font-size:14px;color:var(--muted)}.rev figcaption b{color:var(--ink)}
 
 /* reservar */
@@ -436,12 +436,35 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
      en:"Good food. Group had tacos with pork, and chicken quesadilla. Will definitely come back to try more options like the steaks."}
   ];
   function renderReviews(){
-    document.getElementById("reviews").innerHTML = REVIEWS.map(r=>{
+    const html = REVIEWS.map(r=>{
       const t = LANG==="en" ? r.en : r.es, tr = (LANG==="en"?"en":"es")!==r.orig;
       return `<figure class="rev"><div class="st" aria-label="${r.s}/5">${"&#9733;".repeat(r.s)}${"&#9734;".repeat(5-r.s)}</div><blockquote>“${esc(t)}”</blockquote><figcaption><b>${esc(r.n)}</b> · Google${tr ? (LANG==="en"?" · translated":" · traducido") : ""}</figcaption></figure>`;
     }).join("");
+    revBox.innerHTML = html + html.replace(/<figure class="rev"/g,'<figure class="rev" aria-hidden="true"');
+    revX = 0; revBox.scrollLeft = 0;
   }
+  // Carrusel de reseñas: avanza solo y despacio en bucle; se detiene al tocarlo.
+  const revBox = document.getElementById("reviews");
+  let revX = 0, revAuto = !matchMedia("(prefers-reduced-motion: reduce)").matches, revVisible = false, revIdle = null, revLast = 0;
+  function revTick(t){
+    if(revAuto && revVisible && revLast){
+      revX += (t - revLast) * 0.03;
+      const half = revBox.scrollWidth / 2;
+      if(revX >= half) revX -= half;
+      revBox.scrollLeft = revX;
+    }
+    revLast = t; requestAnimationFrame(revTick);
+  }
+  function revStop(){
+    if(revAuto){ revAuto = false; revBox.classList.add("snap"); }
+    clearTimeout(revIdle);
+    revIdle = setTimeout(()=>{ revBox.classList.remove("snap"); revX = revBox.scrollLeft; revAuto = !matchMedia("(prefers-reduced-motion: reduce)").matches; }, 10000);
+  }
+  ["pointerdown","touchstart","wheel","keydown","focusin"].forEach(ev=>revBox.addEventListener(ev, revStop, {passive:true}));
+  const revObs = new IntersectionObserver(es=>{ revVisible = es[0].isIntersecting; });
+  revObs.observe(revBox);
   renderReviews();
+  requestAnimationFrame(revTick);
   const langBtn = document.getElementById("lang");
   function setLang(l){
     LANG = l; document.documentElement.lang = l;
