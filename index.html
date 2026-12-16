@@ -171,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <section id="menu"><div class="wrap">
   <h2 data-en="Menu">Menú</h2>
-  <p class="lead" data-en="Tacos, ceviches, grilled meats and cocktails. Prices in US dollars (US$).">Tacos, ceviches, carnes y cócteles. Precios en dólares (US$).</p>
+  <p class="lead" data-en="Tacos, seafood, steaks and cocktails. Prices in córdobas (C$).">Tacos, mariscos, cortes y cócteles. Precios en córdobas (C$).</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="menu" id="dishes"></div>
   <p class="note" data-en="Prices subject to change.">Precios sujetos a cambio.</p>
@@ -238,70 +238,136 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 {
   // ---- Datos editables ----
   const WHATSAPP = "50587802303"; // ej. "50588888888" (código de país 505 + número, sin espacios)
-  // Menú: [nombre, subtítulo, descripción, precio]. Bebidas: [nombre, precio].
+  // Menú: [nombre, subtítulo, descripción, precio en C$]. Bebidas: [nombre, precio].
   const MENU = {
-    "Platos de la casa":[
-      ["La Chilindrina","Tacos","Tortilla de maíz con carne de su elección y las salsas de la casa: al pastor, chicharrón, pollo o cochinita pibil.","8.00 (plato mixto)"],
-      ["Chanfle","Quesadillas","Tortilla de trigo rellena con queso mozzarella, pollo a la plancha o carne de tu elección, con pico de gallo y frijoles refritos.","9.00"],
-      ["Tómalo por el lado amable","Sopa de tortilla","Tiras de tortilla de maíz frita en caldo de tomates asados con ajo, cebolla y chile guajillo, pollo y chile chipotle, con aguacate y queso mozzarella.","10.00"],
-      ["Hamburguesa Jalapeña","Hamburguesas Rustic","100% carne de res, bacon, queso mozzarella y salsa jalapeña, con papas fritas.","10.00"],
-      ["Hamburguesa Caramelizada","Hamburguesas Rustic","Carne, bacon, queso mozzarella, cebolla caramelizada y un toque de vinagre balsámico.","10.00"],
-      ["Cajón","Surtido de tacos","Tacos de cochinita pibil, pollo, chicharrón y pastor, chiles rellenos y salsas de la casa verde y roja.","15.00"],
-      ["Síganme los buenos","Ceviche Rustic","Pescado blanco en salsa de chile o tradicional, a elección del cliente.","12.00"],
-      ["La Chimoltrufia","Ceviche mixto","Pulpo, pescado y camarón frescos con cebolla morada, tomate y limón. 8 oz.","14.00"],
-      ["Recarga pilas","Sopa de mariscos","Pescado, langosta, camarón y jaiba con el mejor sabor del mar.","16.00"],
-      ["Acúsalo con tu mamá","Burrito de mariscos","Tortilla de trigo rellena de mariscos, cerdo o res con polvo de chile, queso mozzarella derretido, pico de gallo y salsa verde.","11.00"]
+    "Antojitos y sopas":[
+      ["Carpaccio de res","Antojitos","Finamente laminado, parmesano, aceite de oliva y limón, acompañado del pan de la casa.","470"],
+      ["Carpaccio de camarón","Antojitos","Camarones en lajas, aceite de oliva, el tradicional agua de chile, lajas de zuquini, chile jalapeño y tomate cherry, con pan de la casa.","590"],
+      ["Carpaccio de pescado","Antojitos","Pescado fresco en finas láminas, alcaparra, aceite de oliva, aceitunas y limón, con pan de la casa.","440"],
+      ["Chiles rellenos","Antojitos","12 chiles rellenos con queso mozzarella y chorizo criollo, tatemados en parrilla, con ensalada de lechuga y encurtido de cebolla.","330"],
+      ["Antojitos Nicas","Antojitos","Pinchos de res a las brasas con gallo pinto, ensalada criolla de repollo, queso frito y tostones.","420"],
+      ["Nachos Tex-Mex","Antojitos","Nachos, queso y jalapeño con carne de su elección. Pollo o cerdo C$ 450, res C$ 510.","450 / 510"],
+      ["Alitas de pollo","Antojitos","12 alitas al grill o fritas con papas fritas, zanahoria y apio. Salsas: mango, búfalo o barbacoa.","510"],
+      ["Tostones Rustic","Antojitos","Tostones extra grandes con queso frito, cazuela de frijoles volteados y pico de gallo.","290"],
+      ["Sopa de tortilla","Sopas","Caldo de pollo, tomate, tortillas fritas y chile chipotle, con aguacate, mozzarella, pollo desmechado, cilantro y crema.","395"],
+      ["Sopa de mariscos","Sopas","Pescado, langosta, camarón y jaiba con el mejor sabor del mar.","850"],
+      ["Caldo tlalpeño","Sopas","Caldo de pollo con vegetales y garbanzos sazonado con chipotles adobados, con aguacate, pollo desmechado y queso mozzarella.","410"]
     ],
-    "Para picar":[
-      ["Fue sin querer queriendo","Chorizo fundido Rustic","Chorizos de la casa flameados con ron y fundidos en queso mozzarella, con totopos.","8.00"],
-      ["Hijolete","Nachos chilis Tex-Mex","Nachos con queso y chili de carne de su elección. Cerdo o pollo US$ 10, res US$ 12.","10.00 / 12.00"],
-      ["Yo no fui, fue Tete","Dedos de pollo","Con papas fritas, ensalada coleslaw y salsa rosada.","8.50"],
-      ["Ta.. ta.. ta...","Alitas de pollo","12 alitas al grill con papas fritas, zanahoria, apio y salsa de mango, búfalo o BBQ.","12.00"],
-      ["Los compadres","Chiles rellenos","12 chiles rellenos de queso mozzarella y chorizo criollo, gratinados al horno.","8.00"]
+    "Tacos y wraps":[
+      ["Tacos mixtos","Tacos","Tres tacos con carne de su preferencia: pastor, cochinita pibil y pollo.","320"],
+      ["Tacos de pastor","Tacos","Cerdo con adobo rojo asado con piña, con salsas de la casa, cebolla y cilantro.","320"],
+      ["Tacos de pollo","Tacos","3 tacos de pollo adobado con paprika ahumada, cebolla y chiltoma, con salsas de la casa, cilantro y limón.","320"],
+      ["Tacos de cochinita pibil","Tacos","Cerdo desmechado cocinado en adobo rojo y sus propios jugos, con salsas de la casa, cebolla encurtida y limón.","320"],
+      ["Tacos de alambre","Tacos","Tacos de alambre de res acompañados de sus salsas.","390"],
+      ["Tacos de birria","Tacos","4 tacos de birria con queso mozzarella, caldo de birria y salsas de la casa.","550"],
+      ["Tacos de gobernador","Tacos","Tacos de camarón pochados con tomate rojo, chiltoma y chipotle, con salsas de la casa.","518"],
+      ["Quesadillas","Wraps","Pollo o res salteados con cebolla, chiltoma y mozzarella, con crema, pico de gallo y frijol refrito.","444"],
+      ["Chimichangas","Wraps","Res o pollo salteados con cebolla, chiltoma y mozzarella sobre cama de lechuga, con ensalada de la casa, frijol refrito y salsa de la casa.","444"],
+      ["Burritos","Wraps","Pollo, res o cerdo salteados con cebolla, chiltoma y mozzarella, con aguacate, frijoles y lechuga, salsa de la casa y pico de gallo.","450"],
+      ["Burrito de mariscos","Wraps","Camarones y pescado salteados con cebolla, chiltoma, arroz y mozzarella, un toque de vino blanco y paprika ahumada, con salsa de la casa y pico de gallo.","490"]
+    ],
+    "Mariscos":[
+      ["Ceviche Rustic","","Pescado blanco fresco cocinado en agua de chile o tradicional.","498"],
+      ["Ceviche mixto","","Camarones, pulpo y pescado marinados con limón, cebolla y tomate. También en agua de chile.","690"],
+      ["Torre de mariscos","","Una torre elegante y refinada de mariscos frescos.","740"],
+      ["Camarones empanizados","","Con arroz, papas fritas y ensalada.","660"],
+      ["Camarones en salsa de aguacate","","Camarones en jugo de naranja, rebozados en salsa macha sobre salsa de aguacate, con vegetales salteados.","690"],
+      ["Camarones Megarustic","","8 oz de camarones con cabeza salteados en aceite de oliva, chile de la casa y paprika ahumada, con tostones de yuca.","750"],
+      ["Mariscada","","Filete de pescado y camarones con cabeza al ajillo, con tostones y ensalada.","695"],
+      ["Pulpo a las brasas","","Pulpo a la parrilla sobre cama de lechuga con papa asada, un toque de naranja y salsa chipotle.","1,260"],
+      ["Molcajete de mariscos","","Mariscos asados y cocinados en molcajete candente con salsa de la casa, con pan de la casa.","1,350"]
     ],
     "Carnes":[
-      ["Jirafales","Chilaquiles Rustic","Totopos bañados en salsa roja, pollo deshebrado, frijoles molidos y pico de gallo.","10.00"],
-      ["¡Chanfle!","Costillas de cerdo","Costillas jugosas con salsa de mango, búfalo o barbacoa, papas fritas y ensalada coleslaw.","16.00"],
-      ["Pero no te enojes","Tacos de alambre","Tortilla de maíz con carne de res, chiltoma, tomate, cebolla y queso mozzarella.","10.00"],
-      ["Está cañón","Tacos de birria","Cuatro tacos de birria de res con queso mozzarella, salsas roja y verde y caldo de birria.","12.00"],
-      ["Tenía que ser el Chavo","Plancha de arrachera","Tacos de arrachera con cebolla y chiltoma a la plancha.","10.00"]
+      ["Tomahawk","Res","Con guarnición: arroz, papas fritas, papas asadas o tostones, y ensalada de la casa.","1,645"],
+      ["Porter","Res","Con guarnición: arroz, papas fritas, papas asadas o tostones, y ensalada de la casa.","1,110"],
+      ["Ribeye","Res","Con guarnición: arroz, papas fritas, papas asadas o tostones, y ensalada de la casa.","680"],
+      ["New York","Res","Con guarnición: arroz, papas fritas, papas asadas o tostones, y ensalada de la casa.","680"],
+      ["Filete","Res","Con guarnición: arroz, papas fritas, papas asadas o tostones, y ensalada de la casa.","600"],
+      ["Tablazo arrachera","Res","Filete de arrachera a la plancha con salsa jalapeña.","550"],
+      ["Fajitas arrachera","Res","Fajitas de arrachera a la plancha.","460"],
+      ["Costillas de cerdo","Cerdo","Costillas jugosas en salsa barbacoa con papas fritas o papa asada y ensalada coleslaw.","895"],
+      ["Cerdo adobado a la plancha","Cerdo","Filete de cerdo con papas fritas, arroz y ensalada fresca de la casa.","550"],
+      ["Panceta Rustic","Cerdo","Crujientes fajas de panceta con guacamol, tortillas y pico de gallo.","480"],
+      ["Chorizo fundido Rustic","Cerdo","Chorizos flameados con ron y fundidos en queso mozzarella, con totopos.","350"],
+      ["Pollo a la plancha","Pollo","Filete de pollo con arroz, papas fritas y ensalada fresca.","550"],
+      ["Chilaquiles","Pollo","Totopos bañados en salsa roja con pollo, frijoles refritos y pico de gallo.","440"],
+      ["Dedos de pollo","Pollo","Con papas fritas, ensalada coleslaw y salsa rosada.","380"]
+    ],
+    "Hamburguesas, pizzas y pastas":[
+      ["Hamburguesa Angus","Hamburguesas","A la parrilla con pan hecho en casa, queso cheddar, bacon y hongos naturales salteados.","620"],
+      ["Hamburguesa Filete","Hamburguesas","Filete de res al término de su preferencia con salsa jalapeña.","570"],
+      ["Hamburguesa Caramelizada","Hamburguesas","Al estilo Rustic con carne de res, bacon, mozzarella, cebolla caramelizada, lechuga, tomate y papas fritas.","450"],
+      ["Pizza Rustic mixta","Pizzas","","450"],
+      ["Pizza Rustic camarones","Pizzas","","390"],
+      ["Pizza Rustic caramelizada","Pizzas","","350"],
+      ["Frutti di mare","Pastas","Penne salteado en oliva con almejas, mejillones, pescado y camarones en salsa pomodoro al vino, con pan de la casa.","650"],
+      ["Pasta Alfredo","Pastas","Pasta a su preferencia salteada en mantequilla, pimienta y bacon, con pan de la casa.","450"]
+    ],
+    "Postres y extras":[
+      ["Churros","Postres","","220"],["Chimichanga","Postres","","250"],
+      ["Papas","Extras","","120"],["Tostones","Extras","","75"],["Frijoles molidos","Extras","","55.50"],["Pico de gallo","Extras","","55.50"],["Totopos","Extras","","55.50"],["Queso","Extras","","55"],["Salsa","Extras","","50"],["Arroz","Extras","","37"],["Empaque","Extras","","37"]
     ],
     "Bebidas":{
-      "Gaseosas y refrescos":[["Ensa toronja","1.00"],["Agua Alpina","1.00"],["Canada Dry Ginger","1.00"],["Fanta naranja","1.00"],["Fanta roja","1.00"],["Fresca toronja","1.00"],["Sprite lima","1.00"],["Coca Cola","1.00"],["Coca Cola cero","1.00"],["Club soda lata","1.00"],["Jugo de naranja","1.50"],["Limonada","1.50"],["Té de limón","1.50"],["Refresco de temporada","1.50"]],
-      "Cervezas":[["Toña","1.40"],["Victoria Clásica","1.40"],["Victoria Frost","1.40"],["Heineken","2.50"],["Corona","3.50"],["Smirnoff","2.50"],["Smirnoff Apple","2.50"],["Sol","2.25"],["Miller Lite","1.70"]],
-      "Cócteles":[["Margarita de la casa","5.00"],["Cantarito","6.00"],["Chelada","0.90"],["Cuba libre","2.30"],["Cucaracha","2.39"],["Daiquiri","3.00"],["Daiquiri cerveza","3.50"],["Margarita (sabores)","6.00"],["Margarita con Jimador","6.00"],["Michelada","1.20"],["Mojito","3.50"],["Paloma","4.00"],["Sangría blanca","4.50"],["Sangría roja","5.00"],["Tequila sunrise","3.50"],["Gin tonic","4.50"],["Piña colada","4.50"]],
-      "Tequila y mezcal":[["Shot de mezcal","5.00"],["Shot José Cuervo","4.00"],["Shot Jimador reposado","4.00"],["Media Jimador reposado","30.00"],["Cuarto Jimador reposado","15.00"]],
-      "Ron":[["Trago Ultra Lite","1.00"],["Trago Extra Lite","1.50"],["Trago Gran Reserva 7 años","1.80"],["Trago Cristalino 7 años","2.00"],["Trago Flor de Caña 12 años","3.50"],["1/4 Ultra Lite","3.50"],["1/4 Extra Lite","4.00"],["Trago Flor de Caña 18 años","5.00"],["1/4 Gran Reserva 7 años","6.70"],["Ultra Lite 375 ml","8.00"],["Extra Lite 375 ml","9.00"],["1/2 Gran Reserva 7 años","13.35"],["1/2 Flor de Caña 12 años","29.00"],["1/2 Flor de Caña 18 años","35.00"],["Shot Flor de Caña Spresso","1.80"]],
-      "Whisky":[["Trago Johnnie Walker Red","3.00"],["Trago Johnnie Walker Black","6.00"],["Media Johnnie Walker Red","24.00"],["Media Johnnie Walker Black","52.00"],["Cuarto Johnnie Walker Red","12.50"],["Cuarto Johnnie Walker Black","26.00"]],
-      "Vodka":[["Trago Stolichnaya","3.50"],["Cuarto Stolichnaya","15.00"],["Media Stolichnaya","30.00"]],
-      "Vinos":[["Vino de la casa","25.00"],["Casillero del Diablo","35.00"]]
-    },
-    "Extras":[["Empaque","","","1.00"],["Frijoles molidos","","","1.50"],["Papas","","","3.00"],["Pico de gallo","","","1.50"],["Queso","","","1.00"],["Salsa","","","1.00"],["Tostones","","","2.00"],["Totopos","","","1.50"],["Arroz","","","1.00"]]
+      "Cócteles":[["Cantarito","300"],["Daiquiri cereza","300"],["Tequila sunrise","300"],["Gin tonic","300"],["Margarita con Jimador","296"],["Margarita (sabores naturales)","290"],["Mojito","280"],["Paloma","280"],["Sangría blanca","250"],["Sangría roja","250"],["Piña colada","250"],["Cuba libre","148"],["Cucaracha","90"],["Michelada","80"],["Chelada","55"]],
+      "Cervezas":[["Corona","140"],["Paulaner","120"],["Heineken","100"],["Smirnoff","100"],["Smirnoff Apple","100"],["Sol","99"],["Toña","80"],["Victoria Clásica","80"],["Victoria Dark","80"],["Miller Lite","80"],["Seltzer Spark","75"],["Adán y Eva","75"],["Toña Ultra","70"]],
+      "Gaseosas y refrescos":[["Soda italiana","150"],["Limonada fresa","150"],["Mangonada","140"],["Horchata","130"],["Té limón","95"],["Limonada","90"],["Jugo de naranja","75"],["Coca-Cola","55"],["Sprite lima","55"],["Fanta naranja","55"],["Fanta roja","55"],["Fresca toronja","55"],["Ensa toronja","55"],["Canada Dry Ginger Ale","55"],["Agua gasificada","55"],["Club soda lata","55"],["Agua purificada","45"]],
+      "Ron":[["Trago Ultra Lite","70"],["Trago Extra Lite","70"],["Trago Gran Reserva 7 años","75"],["Trago Cristalino 7 años","75"],["Trago Flor de Caña 12 años","130"],["Trago Flor de Caña 18 años","185"],["Shot Flor de Caña Spresso","70"],["1/4 Ultra Lite","180"],["1/4 Extra Lite","180"],["1/4 Gran Reserva 7 años","259"],["Ultra Lite 375 ml","296"],["Extra Lite 375 ml","333"],["1/2 Gran Reserva 7 años","518"],["1/2 Flor de Caña 12 años","1,036"],["1/2 Flor de Caña 18 años","1,295"]],
+      "Tequila y mezcal":[["Shot de mezcal","200"],["Shot tequila José Cuervo","148"],["Shot tequila reposado Jimador","148"],["Media tequila Jimador reposado","1,110"]],
+      "Vodka":[["Trago Stolichnaya","130"],["Cuarto Stolichnaya","555"],["Media Stolichnaya","1,110"]],
+      "Whisky":[["Trago Johnnie Walker Red","111"],["Trago Johnnie Walker Black","222"],["Media Johnnie Walker Red","925"],["Media Johnnie Walker Black","1,924"]]
+    }
   };
-  // Traducción al inglés del menú: nombre → [subtítulo, descripción]
-  const CAT_EN = {"Platos de la casa":"House specials","Para picar":"Starters","Carnes":"Meats","Bebidas":"Drinks","Extras":"Sides",
-    "Gaseosas y refrescos":"Soft drinks","Cervezas":"Beers","Cócteles":"Cocktails","Tequila y mezcal":"Tequila & mezcal","Ron":"Rum","Whisky":"Whisky","Vodka":"Vodka","Vinos":"Wine"};
+  const CAT_EN = {"Antojitos y sopas":"Starters & soups","Tacos y wraps":"Tacos & wraps","Mariscos":"Seafood","Carnes":"Meats","Hamburguesas, pizzas y pastas":"Burgers, pizza & pasta","Postres y extras":"Desserts & sides","Bebidas":"Drinks",
+    "Cócteles":"Cocktails","Cervezas":"Beers","Gaseosas y refrescos":"Soft drinks","Ron":"Rum","Tequila y mezcal":"Tequila & mezcal","Vodka":"Vodka","Whisky":"Whisky",
+    "Antojitos":"Starters","Sopas":"Soups","Tacos":"Tacos","Wraps":"Wraps","Res":"Beef","Cerdo":"Pork","Pollo":"Chicken","Hamburguesas":"Burgers","Pizzas":"Pizza","Pastas":"Pasta","Postres":"Desserts","Extras":"Sides"};
+  const SIDE_EN = "With a side of rice, fries, baked potato or tostones, and house salad.";
   const MENU_EN = {
-    "La Chilindrina":["Tacos","Corn tortillas with your choice of meat and house salsas: al pastor, pork crackling, chicken or cochinita pibil."],
-    "Chanfle":["Quesadillas","Flour tortilla filled with mozzarella and grilled chicken or meat of your choice, with pico de gallo and refried beans."],
-    "Tómalo por el lado amable":["Tortilla soup","Fried corn tortilla strips in a roasted tomato, garlic and onion broth with guajillo chile, chicken and chipotle, topped with avocado and mozzarella."],
-    "Hamburguesa Jalapeña":["Rustic burgers","100% beef, bacon, mozzarella and jalapeño sauce, served with fries."],
-    "Hamburguesa Caramelizada":["Rustic burgers","Beef, bacon, mozzarella, caramelized onion and a touch of balsamic vinegar."],
-    "Cajón":["Taco platter","Cochinita pibil, chicken, pork crackling and al pastor tacos, stuffed chiles and green and red house salsas."],
-    "Síganme los buenos":["Rustic ceviche","White fish in chile sauce or traditional style, your choice."],
-    "La Chimoltrufia":["Mixed ceviche","Fresh octopus, fish and shrimp with red onion, tomato and lime. 8 oz."],
-    "Recarga pilas":["Seafood soup","Fish, lobster, shrimp and crab."],
-    "Acúsalo con tu mamá":["Seafood burrito","Flour tortilla filled with seafood, pork or beef seasoned with chile powder, melted mozzarella, pico de gallo and green salsa."],
-    "Fue sin querer queriendo":["Rustic chorizo fundido","House chorizo flambéed with rum and melted in mozzarella, served with tortilla chips."],
-    "Hijolete":["Tex-Mex chili nachos","Nachos with cheese and meat chili of your choice. Pork or chicken US$ 10, beef US$ 12."],
-    "Yo no fui, fue Tete":["Chicken fingers","With fries, coleslaw and pink sauce."],
-    "Ta.. ta.. ta...":["Chicken wings","12 grilled wings with fries, carrot, celery and mango, buffalo or BBQ sauce."],
-    "Los compadres":["Stuffed chiles","12 chiles stuffed with mozzarella and local chorizo, baked au gratin."],
-    "Jirafales":["Rustic chilaquiles","Tortilla chips in red salsa with shredded chicken, refried beans and pico de gallo."],
-    "¡Chanfle!":["Pork ribs","Juicy ribs with mango, buffalo or barbecue sauce, fries and coleslaw."],
-    "Pero no te enojes":["Alambre tacos","Corn tortillas with beef, bell pepper, tomato, onion and mozzarella."],
-    "Está cañón":["Birria tacos","Four beef birria tacos with mozzarella, red and green salsas and birria broth."],
-    "Tenía que ser el Chavo":["Grilled arrachera","Skirt steak tacos with grilled onion and bell pepper."]
+    "Carpaccio de res":"Thinly sliced beef with parmesan, olive oil and lime, served with house bread.",
+    "Carpaccio de camarón":"Sliced shrimp with olive oil, traditional chile water, zucchini, jalapeño and cherry tomato, served with house bread.",
+    "Carpaccio de pescado":"Thinly sliced fresh fish with capers, olive oil, olives and lime, served with house bread.",
+    "Chiles rellenos":"12 chiles stuffed with mozzarella and local chorizo, charred on the grill, with lettuce salad and pickled onion.",
+    "Antojitos Nicas":"Grilled beef skewers with gallo pinto, cabbage salad, fried cheese and tostones.",
+    "Nachos Tex-Mex":"Nachos with cheese, jalapeño and meat of your choice. Chicken or pork C$ 450, beef C$ 510.",
+    "Alitas de pollo":"12 grilled or fried wings with fries, carrot and celery. Sauces: mango, buffalo or barbecue.",
+    "Tostones Rustic":"Extra large plantain tostones with fried cheese, refried beans and pico de gallo.",
+    "Sopa de tortilla":"Chicken broth with tomato, fried tortilla and chipotle, topped with avocado, mozzarella, shredded chicken, cilantro and cream.",
+    "Sopa de mariscos":"Fish, lobster, shrimp and crab.",
+    "Caldo tlalpeño":"Chicken broth with vegetables, chickpeas and chipotle, with avocado, shredded chicken and mozzarella.",
+    "Tacos mixtos":"Three tacos with your choice of al pastor, cochinita pibil and chicken.",
+    "Tacos de pastor":"Pork in red adobo grilled with pineapple, with house salsas, onion and cilantro.",
+    "Tacos de pollo":"3 chicken tacos with smoked paprika, onion and bell pepper, with house salsas, cilantro and lime.",
+    "Tacos de cochinita pibil":"Slow-cooked shredded pork in red adobo, with house salsas, pickled onion and lime.",
+    "Tacos de alambre":"Beef alambre tacos with salsas.",
+    "Tacos de birria":"4 birria tacos with mozzarella, birria broth and house salsas.",
+    "Tacos de gobernador":"Poached shrimp tacos with tomato, bell pepper and chipotle, with house salsas.",
+    "Quesadillas":"Chicken or beef sautéed with onion, bell pepper and mozzarella, with sour cream, pico de gallo and refried beans.",
+    "Chimichangas":"Beef or chicken with onion, bell pepper and mozzarella on lettuce, with house salad, refried beans and house salsa.",
+    "Burritos":"Chicken, beef or pork with onion, bell pepper, mozzarella, avocado, beans and lettuce, with house salsa and pico de gallo.",
+    "Burrito de mariscos":"Shrimp and fish with onion, bell pepper, rice and mozzarella, white wine and smoked paprika, with house salsa and pico de gallo.",
+    "Ceviche Rustic":"Fresh white fish in chile water or traditional style.",
+    "Ceviche mixto":"Shrimp, octopus and fish marinated in lime, onion and tomato. Also available in chile water.",
+    "Torre de mariscos":"An elegant tower of fresh seafood.",
+    "Camarones empanizados":"Breaded shrimp with rice, fries and salad.",
+    "Camarones en salsa de aguacate":"Shrimp in orange juice and salsa macha on avocado sauce, with sautéed vegetables.",
+    "Camarones Megarustic":"8 oz head-on shrimp in olive oil, house chile and smoked paprika, with yuca tostones.",
+    "Mariscada":"Fish fillet and head-on shrimp in garlic, with tostones and salad.",
+    "Pulpo a las brasas":"Grilled octopus on lettuce with baked potato, a hint of orange and chipotle sauce.",
+    "Molcajete de mariscos":"Seafood cooked in a sizzling molcajete with house salsa, served with house bread.",
+    "Tomahawk":SIDE_EN,"Porter":SIDE_EN,"Ribeye":SIDE_EN,"New York":SIDE_EN,"Filete":SIDE_EN,
+    "Tablazo arrachera":"Grilled skirt steak with jalapeño sauce.",
+    "Fajitas arrachera":"Grilled skirt steak fajitas.",
+    "Costillas de cerdo":"Pork ribs in barbecue sauce with fries or baked potato and coleslaw.",
+    "Cerdo adobado a la plancha":"Grilled marinated pork fillet with fries, rice and house salad.",
+    "Panceta Rustic":"Crispy pork belly strips with guacamole, tortillas and pico de gallo.",
+    "Chorizo fundido Rustic":"Chorizo flambéed with rum and melted mozzarella, with tortilla chips.",
+    "Pollo a la plancha":"Grilled chicken fillet with rice, fries and salad.",
+    "Chilaquiles":"Tortilla chips in red salsa with chicken, refried beans and pico de gallo.",
+    "Dedos de pollo":"Chicken fingers with fries, coleslaw and pink sauce.",
+    "Hamburguesa Angus":"Grilled Angus on homemade bun with cheddar, bacon and sautéed mushrooms.",
+    "Hamburguesa Filete":"Beef fillet cooked to your liking with jalapeño sauce.",
+    "Hamburguesa Caramelizada":"Beef, bacon, mozzarella, caramelized onion, lettuce and tomato, with fries.",
+    "Frutti di mare":"Penne with clams, mussels, fish and shrimp in a white wine pomodoro sauce, with house bread.",
+    "Pasta Alfredo":"Pasta of your choice in butter with pepper and bacon, with house bread."
   };
   let LANG = "es";
   const PHOTOS = ["Fachada","Salón","Platillo estrella","Bebidas","Terraza","Equipo"];
@@ -315,8 +381,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     tabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",i===j));
     const m = MENU[cats[i]];
     dishes.innerHTML = Array.isArray(m)
-      ? m.map(([n,sub,d,p])=>{ if(LANG==="en"&&MENU_EN[n]){[sub,d]=MENU_EN[n];} return `<div class="dish"><h3>${esc(n)}</h3><span class="p">$${esc(p)}</span>${sub?`<span class="sub">${esc(sub)}</span>`:""}${d?`<p>${esc(d)}</p>`:""}</div>`;}).join("")
-      : Object.entries(m).map(([g,rows])=>`<div class="drinks"><h3>${esc(tr(g))}</h3>${rows.map(([n,p])=>`<div class="row"><span>${esc(n)}</span><span class="p">$${esc(p)}</span></div>`).join("")}</div>`).join("");
+      ? m.map(([n,sub,d,p])=>{ if(LANG==="en"){ sub = sub && (CAT_EN[sub]||sub); if(MENU_EN[n]) d = MENU_EN[n]; } return `<div class="dish"><h3>${esc(n)}</h3><span class="p">C$ ${esc(p)}</span>${sub?`<span class="sub">${esc(sub)}</span>`:""}${d?`<p>${esc(d)}</p>`:""}</div>`;}).join("")
+      : Object.entries(m).map(([g,rows])=>`<div class="drinks"><h3>${esc(tr(g))}</h3>${rows.map(([n,p])=>`<div class="row"><span>${esc(n)}</span><span class="p">C$ ${esc(p)}</span></div>`).join("")}</div>`).join("");
   }
   let cur = 0;
   const tr = c => LANG==="en" ? (CAT_EN[c]||c) : c;
