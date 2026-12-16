@@ -97,9 +97,9 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .reviews{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:start}
 @media(max-width:800px){.reviews{grid-template-columns:minmax(0,1fr)}}
 .score{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
-.score .big{font-family:"DM Serif Display",serif;font-size:64px;line-height:1}
+.score .big{font-size:56px;line-height:1;color:#e0a526}
 .slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.slot{border:1.5px dashed var(--line);border-radius:16px;padding:24px;color:var(--muted);min-height:150px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;margin:0}.rev .st{color:#e0a526;letter-spacing:2px;font-size:18px}.rev blockquote{margin:0;font-size:16px}.rev figcaption{margin-top:auto;font-size:14px;color:var(--muted)}.rev figcaption b{color:var(--ink)}
 
 /* reservar */
 .res{background:var(--wood);color:var(--sand)}
@@ -169,15 +169,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <p class="lead" data-en="What our guests say.">Lo que dicen nuestros clientes.</p>
   <div class="reviews">
     <div class="score">
-      <div class="big">–</div>
-      <p style="margin:8px 0 20px;color:var(--muted)">Calificación en Google por confirmar</p>
-      <a class="btn" href="https://maps.app.goo.gl/tAoT3Zs7d9nFKC7R6" target="_blank" rel="noopener" data-en="See reviews on Google">Ver reseñas en Google</a>
+      <div class="big" aria-hidden="true">&#9733;</div>
+      <p style="margin:8px 0 20px;color:var(--muted)" data-en="Real reviews from our guests on Google Maps.">Reseñas reales de nuestros clientes en Google Maps.</p>
+      <a class="btn" href="https://maps.app.goo.gl/tAoT3Zs7d9nFKC7R6" target="_blank" rel="noopener" data-en="See all reviews on Google">Ver todas en Google</a>
     </div>
-    <div class="slots">
-      <div class="slot">Aquí va una reseña real de un cliente (texto, nombre, estrellas).</div>
-      <div class="slot">Aquí va una reseña real de un cliente.</div>
-      <div class="slot">Aquí va una reseña real de un cliente.</div>
-    </div>
+    <div class="slots" id="reviews"></div>
   </div>
 </div></section>
 
@@ -405,6 +401,31 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   });
 
 
+  // Reseñas de Google: texto en español (es) e inglés (en). "orig" = idioma original de la reseña.
+  const REVIEWS = [
+    {n:"Walter G.", s:5, orig:"es",
+     es:"Un lugar muy agradable y totalmente recomendable. Los precios son justos para la calidad y la cantidad. El servicio es excelente y el ambiente perfecto para cualquier ocasión.",
+     en:"A very pleasant place that I fully recommend. Prices are fair for the quality and portions. The service is excellent and the atmosphere is perfect for any occasion."},
+    {n:"Carlos N.", s:5, orig:"es",
+     es:"Un lugar excelente para salir en familia, pero también para parejas, sobre todo de noche. Vale mucho la pena. Muy recomendado.",
+     en:"An excellent place for a family outing, and also for couples, especially in the evening. Well worth a visit. Highly recommended."},
+    {n:"Daniela V.", s:4, orig:"es",
+     es:"El mesero fue muy amable. La comida estuvo deliciosa: pedimos sopa de tortilla, nachos y un New York en su punto. El lugar es limpio y agradable, y tiene área de juegos para niños.",
+     en:"The waiter was very friendly. The food was excellent: we ordered tortilla soup, nachos and a perfectly cooked New York steak. The place is clean and pleasant, and there is a kids' play area."},
+    {n:"Anallancy J.", s:5, orig:"en",
+     es:"La comida y el servicio son excelentes. La cerveza bien fría y el precio no está mal. Recomiendo totalmente las alitas a la parrilla. ¡Deliciosas!",
+     en:"The food and service are great. Beers are cold and the price is not bad. I fully recommend the grilled chicken wings. Soo delicious!!"},
+    {n:"Kyle R.", s:4, orig:"en",
+     es:"Buena comida. En el grupo pedimos tacos de cerdo y quesadilla de pollo. Sin duda volveremos para probar más opciones, como los cortes.",
+     en:"Good food. Group had tacos with pork, and chicken quesadilla. Will definitely come back to try more options like the steaks."}
+  ];
+  function renderReviews(){
+    document.getElementById("reviews").innerHTML = REVIEWS.map(r=>{
+      const t = LANG==="en" ? r.en : r.es, tr = (LANG==="en"?"en":"es")!==r.orig;
+      return `<figure class="rev"><div class="st" aria-label="${r.s}/5">${"&#9733;".repeat(r.s)}${"&#9734;".repeat(5-r.s)}</div><blockquote>“${esc(t)}”</blockquote><figcaption><b>${esc(r.n)}</b> · Google${tr ? (LANG==="en"?" · translated":" · traducido") : ""}</figcaption></figure>`;
+    }).join("");
+  }
+  renderReviews();
   const langBtn = document.getElementById("lang");
   function setLang(l){
     LANG = l; document.documentElement.lang = l;
@@ -413,7 +434,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       el.innerHTML = l==="en" ? el.dataset.en : el.dataset.es;
     });
     langBtn.textContent = l==="en" ? "ES" : "EN";
-    renderTabs(); show(cur);
+    renderTabs(); show(cur); renderReviews();
     try{ localStorage.setItem("lang",l); }catch(e){}
   }
   langBtn.addEventListener("click",()=>setLang(LANG==="en"?"es":"en"));
