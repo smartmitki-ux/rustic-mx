@@ -523,6 +523,27 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   revObs.observe(revBox);
   renderReviews();
   requestAnimationFrame(revTick);
+  // Enlaces a apps: en el celular abre la app si está instalada; si no, el navegador.
+  const UA = navigator.userAgent, ANDROID = /Android/i.test(UA), IOS = /iPhone|iPad|iPod/i.test(UA);
+  const APPS = [
+    {re:/^https:\/\/(www\.)?instagram\.com\//, pkg:"com.instagram.android", fix:u=>u.replace(/instagram\.com\/(?!_u\/)/,"instagram.com/_u/")},
+    {re:/^https:\/\/(www\.google\.com\/maps|maps\.app\.goo\.gl)\//, pkg:"com.google.android.apps.maps"},
+    {re:/^https:\/\/waze\.com\/ul/, pkg:"com.waze"}
+  ];
+  document.addEventListener("click", e=>{
+    const a = e.target.closest && e.target.closest("a[href^='https://']");
+    if(!a || !(ANDROID || IOS) || e.defaultPrevented || e.button) return;
+    const app = APPS.find(x=>x.re.test(a.href));
+    if(!app) return;
+    e.preventDefault();
+    if(ANDROID){
+      const u = new URL(app.fix ? app.fix(a.href) : a.href);
+      location.href = `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=${app.pkg};S.browser_fallback_url=${encodeURIComponent(a.href)};end`;
+    } else {
+      location.href = a.href; // iOS: el enlace universal abre la app si existe
+    }
+  });
+
   const langBtn = document.getElementById("lang");
   function setLang(l){
     LANG = l; document.documentElement.lang = l;
