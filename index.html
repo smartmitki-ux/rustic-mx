@@ -129,6 +129,7 @@ input,select{min-height:48px;border-radius:12px;border:1px solid #4a3a30;backgro
 footer{background:#140d09;color:#a8988b;padding:32px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="daf2a32a-3a11-4e9e-b7e4-c781bbd1fc85"></script>
 </head>
 <body>
 
@@ -465,10 +466,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   document.getElementById("form").addEventListener("submit",e=>{
     e.preventDefault();
     const v = id => document.getElementById(id).value.trim();
-    const txt = `Hola Rustic MX, quiero reservar una mesa.\nNombre: ${v("f-name")}\nFecha: ${v("f-date")}\nHora: ${v("f-time")}\nPersonas: ${v("f-pax")}\nTeléfono: ${v("f-tel")}`;
+    const txt = `Hola Rustic MX, quiero reservar una mesa.\nNombre: ${v("f-name")}\nFecha: ${v("f-date")}\nHora: ${v("f-time")}\nPersonas: ${v("f-pax")}\nTeléfono: ${v("f-tel")}\n(vía web)`;
     const msg = document.getElementById("f-msg");
     if(!WHATSAPP){ msg.textContent = "Vista previa: falta el número de WhatsApp del restaurante. Mensaje que se enviaría: " + txt.replace(/\n/g," · "); return; }
     const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`;
+    track("Reserva WhatsApp");
     const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.click();
     msg.textContent = LANG==="en" ? "WhatsApp opened with your booking. If it did not open, message us directly." : LANG==="de" ? "WhatsApp wurde mit deiner Reservierung geöffnet. Falls nicht, schreib uns direkt." : "Se abrió WhatsApp con tu reservación. Si no se abrió, escríbenos directamente.";
   });
@@ -527,6 +529,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   revObs.observe(revBox);
   renderReviews();
   requestAnimationFrame(revTick);
+  // Estadísticas (Umami, sin cookies): cuenta clics en enlaces importantes.
+  function track(name){ try{ window.umami && umami.track(name); }catch(e){} }
+  const TRACK = [[/wa\.me\//,"WhatsApp directo"],[/menu-rustic-mx\.pdf/,"Menú PDF"],[/instagram\.com/,"Instagram"],[/waze\.com/,"Waze"],[/google\.com\/maps|maps\.app\.goo\.gl/,"Google Maps"]];
+  document.addEventListener("click", e=>{
+    const a = e.target.closest && e.target.closest("a[href]");
+    if(!a) return;
+    const t = TRACK.find(x=>x[0].test(a.href));
+    if(t) track(t[1]);
+  }, true);
   // Enlaces a apps: en el celular abre la app si está instalada; si no, el navegador.
   const UA = navigator.userAgent, ANDROID = /Android/i.test(UA), IOS = /iPhone|iPad|iPod/i.test(UA);
   const APPS = [
